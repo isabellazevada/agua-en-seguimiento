@@ -189,3 +189,34 @@ Preserve original build conversation, historical commits and deploys. Before gra
 
 ## Week 15 — observed checks, 21 November 2026
 Student supplied screenshots of production distribution page, H-002 demo, reopening after fictional WhatsApp report, blocked verified closure, two history versions, temporary storage warning, and pricing example ($50 gross benefit, -$440 net, 0.10x). Synthetic Laura in a separate chat understood manual capture but reported two-click access confusion and technical-versus-household verification ambiguity. Commits ad819f7 and e629c45 clarify no-account access and add an H-002 explanation. Student screenshots confirm both revised texts live; two-click flow remains. No independent post-change persona comprehension test, real outreach, engagement metrics, cloud persistence or new automated test run claimed. Distribution results remain pending; original chat must be retained.
+
+## Week 16 · Hardening · Isabella Zevada
+
+### Prioridad y alcance
+
+Laura, coordinadora mexicana de 54 años con poco tiempo para leer, coteja avisos de familias en WhatsApp con su lista de seguimiento en Excel. Un aviso tardío puede dejar a un hogar esperando o provocar un cierre con información anterior. Investigar primero los avisos que cambian el estado o la siguiente acción y quedan fuera de pendientes. Cambiar la prioridad al traspaso si el aviso ya era visible a tiempo y una persona disponible lo recibió demasiado tarde para actuar.
+
+Éxito en la demo: abrir un caso ficticio en un navegador limpio, guardar una siguiente acción y comprobar que una reparación sin suministro adecuado o sin confirmación familiar sigue sin verificarse. En un piloto, medir el tiempo completo desde WhatsApp hasta la decisión, avisos fuera de dos horas hábiles o posteriores a una decisión, y errores de cierre frente a Excel mejorado. Si ambos métodos empatan, conservar Excel. El alcance se limita a endurecer y probar el flujo existente y actualizar la defensa, sin funciones nuevas.
+
+El stack sigue siendo Next.js, React y Vercel, con demo en memoria. En la modalidad autenticada, Supabase Auth y el API validan sesión y datos; las políticas RLS protegen registros por propietario. Se conserva el [mockup generado del seguimiento](week13/assets/mockup.png) como referencia del flujo en prueba.
+
+### Tres comprobaciones
+
+1. Navegador limpio: entrar sin cuenta, abrir H-002, guardar una acción de ejemplo y verificar el estado.
+2. Fallo seguro: con datos ficticios, intentar cerrar sin confirmación y sin suministro adecuado. En privado, pasar al proceso creativo de Week 15 un borrador que afirme detectar fugas automáticamente por WhatsApp. La revisión debe exigir evidencia reproducible, bloquear la afirmación y aceptar una corrección que describa captura manual.
+3. Restricción realista: en pantalla estrecha y por teclado, comprobar que se puede encontrar el detalle, identificar el bloqueo y operar el guardado. Registrar esperado y observado en TEST_RESULTS.md.
+
+```mermaid
+flowchart TD
+  A["Familia: envía aviso por WhatsApp"] --> B["Coordinadora: captura y acuerda acción"]
+  B --> C["Responsable: acepta el seguimiento"]
+  C --> D["Técnico: prueba con suministro adecuado"]
+  D --> E{"Prueba satisfactoria y confirmación del hogar"}
+  E -- "Pendiente" --> F["App: conserva el caso abierto"]
+  E -- "Documentadas" --> G["Coordinadora: confirma cierre"]
+  G --> H["App: reabre si la familia reporta que sigue la fuga"]
+```
+
+mWater sirve como referencia para separar seguimiento y resolución. La adaptación local conserva WhatsApp como canal familiar y hace explícitas la aceptación del traspaso y la confirmación del hogar. A tres años, el producto podría comparar tiempos y resultados verificados entre sitios, condicionado a evidencia de valor frente a Excel y a acceso por rol para cualquier expansión.
+
+**Shadow clause.** A escala, un cierre prematuro puede ocultar hogares afectados y desviar visitas. El cierre exige una reparación registrada, una prueba satisfactoria con suministro adecuado y confirmación familiar con fecha y canal. Ante una contradicción, el caso se reabre. El caso simulado H-004 («ya no sale agua, pero no tenemos agua en la casa») sigue pendiente hasta restablecer el suministro, repetir la prueba y obtener confirmación.
