@@ -67,3 +67,11 @@ domain purchase, Vercel deployments, real-user research and 10:1 testing.
 
 ## Week 15 — observed checks, 21 November 2026
 Student supplied screenshots of production distribution page, H-002 demo, reopening after fictional WhatsApp report, blocked verified closure, two history versions, temporary storage warning, and pricing example ($50 gross benefit, -$440 net, 0.10x). Synthetic Laura in a separate chat understood manual capture but reported two-click access confusion and technical-versus-household verification ambiguity. Commits ad819f7 and e629c45 clarify no-account access and add an H-002 explanation. Student screenshots confirm both revised texts live; two-click flow remains. No independent post-change persona comprehension test, real outreach, engagement metrics, cloud persistence or new automated test run claimed. Distribution results remain pending; original chat must be retained.
+
+## Week 16 · Hardening
+
+Prioritize material WhatsApp notices that never reach the queue on time. Change priority if the queue already showed the update on time and an available recipient learned of the handoff too late. Keep the contact deadline, acceptance, and staffing capacity distinct when comparing Excel and the app.
+
+Fix reproduced keyboard focus loss on opening the demo or a case. Suppress the technical-success hint if adequate supply is unchecked. The production retest focused the case heading and continued to block closure with incomplete evidence. Keep the public demo synthetic and temporary.
+
+Next move: observe one real handoff without publishing household details. Timestamp arrival, queue visibility, handoff notification, acceptance and contact. Ask where the deadline expires and compare the complete workload and missed contacts against improved Excel.
