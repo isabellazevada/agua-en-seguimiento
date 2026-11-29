@@ -1,1 +1,35 @@
-export default function About(){return <main className="wrap about"><div className="eyebrow">EL PROYECTO / WEEK 12</div><h1>La tecnología ayuda.<br/><em>El seguimiento importa.</em></h1><p className="intro">Agua en seguimiento nace de una pregunta: ¿qué pasa después de detectar una fuga?</p><div className="about-grid">{[['La necesidad','Una actualización administrativa puede dejar sin responder qué ocurre realmente en el hogar. Proponemos hacer visibles responsables, acciones pendientes y evidencia de verificación. La necesidad actual y los procesos de coordinadoras reales todavía requieren entrevistas.'],['Quién lo usa y quién paga','La usuaria principal es una coordinadora de un pequeño programa de apoyo. Una fundación u organización podría financiarlo y el piloto sería gratuito para los hogares. No hay un pagador ni financiamiento confirmado.'],['El método es el motor','El paso 3 del método de Isabella hace visibles responsables, pendientes y evidencia necesaria. La aplicación mantiene una reparación pendiente hasta registrar una prueba satisfactoria y la confirmación del hogar.'],['La hipótesis 10:1','Meta ilustrativa: identificar pendientes, responsables y siguientes pasos en 2 minutos en lugar de 20. No son resultados medidos. La comparación debe incluir captura, actualización y precisión frente al proceso actual y Excel.'],['Lo que sí hace','Organiza casos, registra evidencia, explica qué falta para cerrar y permite reabrir cuando continúa la pérdida. La aplicación documenta verificaciones; no comprueba físicamente una reparación.'],['Los límites','No repara tuberías, no garantiza suministro ni certifica agua potable. No usa sensores o IA para diagnosticar. Los ejemplos son ficticios y no demuestran ahorro, demanda o adopción real.']].map(([t,p])=><article className="panel" key={t}><h2>{t}</h2><p>{p}</p></article>)}</div></main>;}
+import Link from 'next/link';
+
+export default function About() {
+  return (
+    <main className="wrap about">
+      <div className="eyebrow">DEFENSA DEL PROYECTO · WEEK 16</div>
+      <h1>Agua en seguimiento</h1>
+      <div className="about-grid">
+        <article className="panel">
+          <h2>La necesidad</h2>
+          <p>Un aviso de WhatsApp que queda fuera de la lista puede retrasar la visita o llevar a cerrar con información anterior.</p>
+        </article>
+        <article className="panel">
+          <h2>El producto</h2>
+          <p>Organiza avisos capturados por el equipo, responsables, aceptación y próximos pasos. Para cerrar, exige registrar la reparación, una prueba satisfactoria con suministro adecuado y la confirmación del hogar.</p>
+          <p>En el caso ficticio H-002, guardar una acción sin suministro adecuado mantiene el caso pendiente y el cierre bloqueado.</p>
+        </article>
+        <article className="panel">
+          <h2>Quién lo usa</h2>
+          <p>La coordinadora concilia WhatsApp y Excel, el equipo técnico prueba la reparación y la familia confirma qué pasó. El comité decide si financia el piloto.</p>
+        </article>
+        <article className="panel">
+          <h2>Precio</h2>
+          <p>Site se propone a $490 MXN al mes por un sitio y hasta 25 casos activos. La renovación depende de demostrar que el beneficio mensual cubre el costo y que se mantienen los cierres verificados.</p>
+          <Link className="text-link" href="/pricing">Ver el ejemplo de precio</Link>
+        </article>
+        <article className="panel">
+          <h2>Siguiente paso</h2>
+          <p>En un turno real, medir en qué momento vence el plazo: antes de que el aviso aparezca en pendientes, antes de que alguien acepte el traspaso o después por falta de capacidad. Comparar con Excel mejorado.</p>
+          <Link className="text-link" href="/product">Probar con casos ficticios</Link>
+        </article>
+      </div>
+    </main>
+  );
+}
