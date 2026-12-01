@@ -12,7 +12,7 @@
   "dependencies": {
     "@supabase/supabase-js": "latest",
     "@tailwindcss/postcss": "latest",
-    "next": "latest",
+    "next": "16.4.5",
     "react": "latest",
     "react-dom": "latest",
     "tailwindcss": "latest"
