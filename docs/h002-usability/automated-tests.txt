@@ -1,0 +1,50 @@
+
+> agua-en-seguimiento@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ date errors use Spanish field labels and preserve date bounds (11.8522ms)
+✔ stale evidence messages are tied to the corresponding date fields (0.671457ms)
+✔ a future second visit can be scheduled but keeps closure unavailable (0.480394ms)
+✔ visit transitions update only empty or generated next actions (0.324918ms)
+✔ synthetic Site pilot matches the packet (6.318097ms)
+✔ first-month costs, recurring costs and provider costs are independent (0.453667ms)
+✔ ratios distinguish break-even, course target and zero buyer cost (0.376961ms)
+✔ invalid input never becomes an implicit zero (1.374149ms)
+✔ buyer decision signals validate dates and preserve their source (1.381252ms)
+✔ pending case can save with a valid next action (10.200476ms)
+✔ whitespace owner rejected (0.617274ms)
+✔ incomplete closure is rejected (0.340954ms)
+✔ all required evidence permits explicit closure (0.932885ms)
+✔ save without explicit closure remains pending (0.231873ms)
+✔ missing evidence blocks closure: check_result (0.23607ms)
+✔ missing evidence blocks closure: supply_suitable (0.183629ms)
+✔ missing evidence blocks closure: household_result (0.158271ms)
+✔ missing evidence blocks closure: household_channel (0.207889ms)
+✔ continued loss reopens a case (0.264357ms)
+✔ continued loss cannot save without reason (0.957791ms)
+✔ invalid date and chronology rejected (0.286426ms)
+✔ oversized and non-string inputs rejected (0.221551ms)
+✔ future evidence rejected (0.224499ms)
+✔ unknown status rejected (0.134681ms)
+✔ una visita solicitada conserva el caso sin cierre y permite guardar seguimiento (10.658095ms)
+✔ la confirmación requiere técnico y fecha de visita válida (0.824027ms)
+✔ cada campo de evidencia anterior a la visita bloquea el guardado y el cierre (0.587187ms)
+✔ el aviso de fuga persistente puede preceder la visita confirmada (0.355035ms)
+✔ la visita confirmada y la evidencia nueva permiten el cierre válido (0.899941ms)
+✔ la regla se limita al ciclo de segunda visita ficticio de H-002 (0.283966ms)
+✔ assignment defaults to pending acceptance (9.57779ms)
+✔ reassigning never carries over the previous person acceptance (0.36571ms)
+✔ accepted requires dated source (0.8239ms)
+✔ accepted accepts a dated source (0.460646ms)
+✔ declined requires dated source (0.425399ms)
+✔ declined accepts a dated source (0.331288ms)
+✔ acceptance rejects malformed or future dates and invalid enums (0.770401ms)
+✔ continued leak cannot bypass reopening by direct API payload (0.440199ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 491.283755
