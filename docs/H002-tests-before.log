@@ -1,0 +1,40 @@
+
+> agua-en-seguimiento@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ synthetic Site pilot matches the packet (1.576489ms)
+✔ first-month costs, recurring costs and provider costs are independent (0.137197ms)
+✔ ratios distinguish break-even, course target and zero buyer cost (0.111549ms)
+✔ invalid input never becomes an implicit zero (0.460935ms)
+✔ buyer decision signals validate dates and preserve their source (0.694839ms)
+✔ pending case can save with a valid next action (1.399121ms)
+✔ whitespace owner rejected (0.217969ms)
+✔ incomplete closure is rejected (0.247353ms)
+✔ all required evidence permits explicit closure (0.5699ms)
+✔ save without explicit closure remains pending (0.101463ms)
+✔ missing evidence blocks closure: check_result (0.157798ms)
+✔ missing evidence blocks closure: supply_suitable (0.113962ms)
+✔ missing evidence blocks closure: household_result (0.157688ms)
+✔ missing evidence blocks closure: household_channel (0.114884ms)
+✔ continued loss reopens a case (0.160181ms)
+✔ continued loss cannot save without reason (0.166041ms)
+✔ invalid date and chronology rejected (0.123437ms)
+✔ oversized and non-string inputs rejected (0.139571ms)
+✔ future evidence rejected (0.091147ms)
+✔ unknown status rejected (0.155324ms)
+✔ assignment defaults to pending acceptance (1.319261ms)
+✔ reassigning never carries over the previous person acceptance (0.128033ms)
+✔ accepted requires dated source (0.20553ms)
+✔ accepted accepts a dated source (0.482658ms)
+✔ declined requires dated source (0.109746ms)
+✔ declined accepts a dated source (0.088303ms)
+✔ acceptance rejects malformed or future dates and invalid enums (0.170688ms)
+✔ continued leak cannot bypass reopening by direct API payload (0.122004ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 101.663921

@@ -2,6 +2,7 @@
 import { useEffect,useState,useRef } from 'react';
 import { getBrowserClient } from '../../lib/supabase';
 import {emptyCase,labels,missingEvidence,computedStatus,validateCase,changeCaseField} from '../../lib/rules.mjs';
+import { secondVisitIssues } from '../../lib/second-visit.mjs';
 const sample=()=>[
  {...emptyCase,id:'demo-1',code:'H-001',description:'Pérdida visible en una llave del patio.',responsible:'Equipo técnico de ejemplo',next_action:'Programar revisión de la llave',follow_up:'2026-11-04',status:'repair_pending'},
  {...emptyCase,id:'demo-2',...secondVisitFields,code:'H-002',description:'Fuga reportada en la conexión del lavadero.',responsible:'Coordinadora de ejemplo',next_action:'Confirmar resultado con el hogar',follow_up:'2026-11-03',repair_note:'Se reemplazó una conexión. Ejemplo ficticio.',repair_date:'2026-10-29',check_person:'Verificador de ejemplo',check_date:'2026-10-30',check_method:'Inspección visual con suministro activo.',check_result:'passed',supply_suitable:true,status:'verification_pending'},
@@ -34,6 +35,9 @@ export default function Product(){
  function change(k,v){
   setForm(f=>{
    const updated=changeCaseField(f,k,v);
+   if(f.id==='demo-2'&&f.secondVisitNeeded&&k==='household_result'&&f.household_result!==v&&v==='confirmed'){
+    return {...updated,household_date:'',household_channel:''};
+   }
    if(f.id!=='demo-2'||k!=='household_result'||v!=='continued'||f.household_result===v)return updated;
    return {
     ...updated,...secondVisitFields,secondVisitNeeded:true,
@@ -47,9 +51,7 @@ export default function Product(){
  async function save(close){
   if(saving.current)return;
   setError('');setMessage('');const candidate={...form,status:computedStatus(form,close)};const {errors,value}=validateCase(candidate);if(errors.length){setError(errors.join(' · '));return;}
-  if(form.id==='demo-2'&&form.visitStatus==='confirmed'&&(!form.visitTechnician.trim()||!form.visitDate)){
-   setError('Registra el técnico que aceptó y la fecha acordada.');return;
-  }
+  if(visitIssues.save.length){setError(visitIssues.save.join(' · '));return;}
   if(close&&missing.length){setError('Completa la evidencia antes de cerrar.');return;}
   saving.current=true;setBusy(true);try{let saved;if(mode==='demo'){saved={...value,...(form.id==='demo-2'?{
     secondVisitNeeded:form.secondVisitNeeded,
@@ -64,8 +66,9 @@ export default function Product(){
  async function logout(){if(dirty&&!window.confirm('¿Salir y descartar los cambios sin guardar?'))return;if(mode==='cloud'){const {error}=await db.auth.signOut();if(error){setError('No se pudo cerrar la sesión. Inténtalo de nuevo.');return;}}setHistory([]);setHistoryError('');setDemoEvents([]);setMode('choose');setSession(null);setCases([]);setForm(null);setDirty(false);setMessage('');setError('');}
  function demo(){demoHistory.current=Object.fromEntries(sample().map(c=>[c.id,[{version:1,snapshot:{...c},recorded_at:new Date().toISOString()}]]));setHistory(demoHistory.current['demo-2']);setDemoEvents([]);setHistoryError('');setCases(sample());setMode('demo');setForm(normalize(sample()[1]));setDetailOpenCount(count=>count+1);setDirty(false);setError('');}
  const visible=cases.filter(c=>(filter==='all'||c.status===filter)&&(c.code+' '+c.responsible+' '+c.next_action).toLowerCase().includes(query.toLowerCase()));
- const missing=form?missingEvidence(form):[];
- if(form?.id==='demo-2'&&form.secondVisitNeeded&&form.visitStatus!=='confirmed')missing.push('Segunda visita confirmada');const field=(k,label,type='text',required=false)=><label key={k}>{label}{required?' *':''}<input value={form[k]} onChange={e=>change(k,e.target.value)} type={type} required={required} maxLength={({code:30,responsible:100,acceptance_source:100,next_action:250,check_person:100,household_channel:100})[k]||1000}/></label>;
+ const visitIssues=form?secondVisitIssues(form):{save:[],close:[]};
+ const missing=form?[...missingEvidence(form),...visitIssues.close]:[];
+ const field=(k,label,type='text',required=false)=><label key={k}>{label}{required?' *':''}<input value={form[k]} onChange={e=>change(k,e.target.value)} type={type} required={required} maxLength={({code:30,responsible:100,acceptance_source:100,next_action:250,check_person:100,household_channel:100})[k]||1000}/></label>;
  return <main className="workspace"><div className="workspace-top"><div><div className="eyebrow">TU MESA DE SEGUIMIENTO</div><h1>Seguimiento de casos</h1><p>Una siguiente acción clara para cada hogar.</p></div><div className="workspace-actions">{mode!=='choose'&&<><span className="tag">{mode==='demo'?'Demo temporal':session?.user?.email||'Sesión activa'}</span><button className="button ghost small" onClick={logout}>Salir</button></>}</div></div>
  {mode==='choose'?<section className="entry panel"><div className="eyebrow">ELIGE CÓMO EXPLORAR</div><h2>Del pendiente al siguiente paso.</h2><p>Prueba el flujo con tres casos ficticios sin cuenta de Google. Solo necesitas iniciar sesión si quieres guardar casos en la nube.</p><div className="hero-actions"><button className="button" onClick={demo}>Probar demo ficticia →</button><button className="button ghost" disabled={busy} onClick={login}>Entrar con Google</button></div><p className="micro">La demo es temporal: los cambios se borran al recargar. No ingreses datos personales reales.</p>{!db&&<div className="note">Guardado en la nube pendiente de configuración de Supabase. Puedes explorar la demo.</div>}{error&&<div role="alert" className="alert">{error}</div>}</section>:<>
  <div className="demo-banner">{mode==='demo'?'DEMO · DATOS FICTICIOS · cambios solo en memoria, se borran al recargar.':'PILOTO ACADÉMICO · utiliza únicamente datos ficticios durante las pruebas.'}</div>

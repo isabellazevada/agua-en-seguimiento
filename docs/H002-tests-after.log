@@ -1,0 +1,46 @@
+
+> agua-en-seguimiento@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ synthetic Site pilot matches the packet (1.543902ms)
+✔ first-month costs, recurring costs and provider costs are independent (0.135785ms)
+✔ ratios distinguish break-even, course target and zero buyer cost (0.116095ms)
+✔ invalid input never becomes an implicit zero (0.447983ms)
+✔ buyer decision signals validate dates and preserve their source (0.57176ms)
+✔ pending case can save with a valid next action (1.608389ms)
+✔ whitespace owner rejected (0.257477ms)
+✔ incomplete closure is rejected (0.229906ms)
+✔ all required evidence permits explicit closure (0.589557ms)
+✔ save without explicit closure remains pending (0.107181ms)
+✔ missing evidence blocks closure: check_result (0.123075ms)
+✔ missing evidence blocks closure: supply_suitable (0.111798ms)
+✔ missing evidence blocks closure: household_result (0.122374ms)
+✔ missing evidence blocks closure: household_channel (0.137767ms)
+✔ continued loss reopens a case (0.155644ms)
+✔ continued loss cannot save without reason (0.123697ms)
+✔ invalid date and chronology rejected (0.16668ms)
+✔ oversized and non-string inputs rejected (0.1466ms)
+✔ future evidence rejected (0.089925ms)
+✔ unknown status rejected (0.072048ms)
+✔ una visita solicitada conserva el caso sin cierre y permite guardar seguimiento (1.279043ms)
+✔ la confirmación requiere técnico y fecha de visita válida (0.919503ms)
+✔ cada campo de evidencia anterior a la visita bloquea el guardado y el cierre (0.51149ms)
+✔ el aviso de fuga persistente puede preceder la visita confirmada (0.250146ms)
+✔ la visita confirmada y la evidencia nueva permiten el cierre válido (0.643177ms)
+✔ la regla se limita al ciclo de segunda visita ficticio de H-002 (0.263436ms)
+✔ assignment defaults to pending acceptance (1.530752ms)
+✔ reassigning never carries over the previous person acceptance (0.164197ms)
+✔ accepted requires dated source (0.285219ms)
+✔ accepted accepts a dated source (0.510458ms)
+✔ declined requires dated source (0.119861ms)
+✔ declined accepts a dated source (0.135234ms)
+✔ acceptance rejects malformed or future dates and invalid enums (0.370487ms)
+✔ continued leak cannot bypass reopening by direct API payload (0.138799ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.895926
